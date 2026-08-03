@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@alsocoder/apna-select/styles.css";
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --input: oklch(0.922 0 0);
+  --border: oklch(0.92 0 0);
+  --ring: oklch(0.708 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+}
+
+.demo-custom-apna-select-theme {
+  --apna-select-trigger-border: #3b82f6;
+  --apna-select-trigger-bg: #eff6ff;
+  --apna-select-trigger-text: #1e3a8a;
+  --apna-select-radius: 0.75rem;
+  --apna-select-content-border: #bfdbfe;
+  --apna-select-option-hover: #bfdbfe;
+  --apna-select-option-highlighted: #93c5fd;
+  --apna-select-option-selected: #dbeafe;
+}
+
+.demo-custom-apna-select-theme .apna-select-trigger {
+  min-height: 3rem;
+  border-width: 2px;
+}
+
+.demo-custom-apna-select-theme .apna-select-option.demo-option {
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.demo-custom-apna-select-theme .apna-select-option.demo-option:hover,
+.demo-custom-apna-select-theme .apna-select-option.demo-option.apna-select-option--highlighted {
+  color: #1e3a8a;
+}

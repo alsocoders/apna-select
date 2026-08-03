@@ -1,0 +1,91 @@
+{
+  "name": "@alsocoder/apna-select",
+  "version": "0.2.3",
+  "description": "A flexible React select component with single/multi select, search, async API loading, and CSS customization.",
+  "license": "MIT",
+  "author": "Also Coder (https://alsocoder.com)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "react-component",
+    "select",
+    "dropdown",
+    "combobox",
+    "multi-select",
+    "multiselect",
+    "searchable-select",
+    "async-select",
+    "remote-select",
+    "form",
+    "form-control",
+    "ui-component",
+    "css-variables",
+    "radix-ui",
+    "accessible",
+    "a11y",
+    "keyboard-navigation",
+    "typescript",
+    "apna-select",
+    "alsocoder"
+  ],
+  "browserslist": [
+    "Chrome >= 90",
+    "Firefox >= 90",
+    "Safari >= 14",
+    "Edge >= 90",
+    "iOS >= 14",
+    "Samsung >= 15",
+    "not dead"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsocoders/apna-select.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alsocoders/apna-select/issues"
+  },
+  "homepage": "https://github.com/alsocoders/apna-select#readme",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.3.2",
+    "@radix-ui/react-dismissable-layer": "^1.1.11",
+    "@radix-ui/react-popover": "^1.1.14",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  }
+}

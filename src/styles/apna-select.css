@@ -1,0 +1,710 @@
+:root {
+  /* Solid fallbacks for older browsers, then modern values */
+  --apna-select-trigger-bg: rgba(0, 0, 0, 0.04);
+  --apna-select-trigger-bg: color-mix(
+    in srgb,
+    var(--input, #ebebeb) 20%,
+    transparent
+  );
+  --apna-select-trigger-border: var(--border, var(--input, #ebebeb));
+  --apna-select-trigger-text: var(--foreground, #252525);
+  --apna-select-trigger-placeholder: var(--muted-foreground, #737373);
+  --apna-select-content-bg: var(--popover, #ffffff);
+  --apna-select-content-text: var(--popover-foreground, #252525);
+  --apna-select-content-border: var(--border, var(--input, #ebebeb));
+  --apna-select-option-hover: var(--muted, #f5f5f5);
+  --apna-select-option-selected: var(--muted, #f5f5f5);
+  --apna-select-option-highlighted: rgba(0, 0, 0, 0.06);
+  --apna-select-option-highlighted: color-mix(
+    in srgb,
+    var(--apna-select-primary, #252525) 12%,
+    transparent
+  );
+  --apna-select-muted: var(--muted-foreground, #737373);
+  --apna-select-ring: var(--ring, #a3a3a3);
+  --apna-select-primary: var(--primary, #252525);
+  --apna-select-primary-fg: var(--primary-foreground, #fafafa);
+  --apna-select-destructive: var(--destructive, #dc2626);
+  --apna-select-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --apna-select-radius: 0.5rem;
+  --apna-select-font-size: 0.875rem;
+  --apna-select-z-index: 200;
+  --apna-select-font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Field wrapper */
+.apna-select-field {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.apna-select-field > .apna-select-label {
+  margin-bottom: 0.375rem;
+}
+
+.apna-select-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--apna-select-muted);
+}
+
+.apna-select-label-required {
+  color: var(--apna-select-destructive);
+}
+
+.apna-select-trigger--error {
+  border-color: var(--apna-select-destructive);
+}
+
+.apna-select-field-error {
+  margin: 0;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--apna-select-destructive);
+}
+
+/* Trigger */
+.apna-select-trigger {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  height: 2.5rem;
+  width: 100%;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-radius: var(--apna-select-radius);
+  border: 1px solid var(--apna-select-trigger-border);
+  background: var(--apna-select-trigger-bg);
+  color: var(--apna-select-trigger-text);
+  font-family: var(--apna-select-font-family);
+  font-size: var(--apna-select-font-size);
+  line-height: 1.25rem;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+  -webkit-transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.apna-select-trigger:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--apna-select-ring);
+}
+
+.apna-select-trigger:focus-visible {
+  border-color: var(--apna-select-ring);
+  box-shadow: 0 0 0 2px rgba(163, 163, 163, 0.3);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--apna-select-ring) 30%, transparent);
+}
+
+.apna-select-trigger:disabled,
+.apna-select-trigger[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.apna-select-trigger--placeholder {
+  color: var(--apna-select-trigger-placeholder);
+}
+
+.apna-select-trigger--badges {
+  height: auto;
+  min-height: 2.5rem;
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.apna-select-trigger-label {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.apna-select-badges {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.apna-select-badge {
+  display: -webkit-inline-box;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  max-width: 100%;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--apna-select-trigger-border);
+  border-radius: calc(var(--apna-select-radius) - 0.125rem);
+  background: var(--apna-select-content-bg);
+  color: var(--apna-select-trigger-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+}
+
+.apna-select-badge-label {
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.apna-select-badge-remove {
+  display: -webkit-inline-box;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.apna-select-badge-remove:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.apna-select-badge-remove svg {
+  width: 0.625rem;
+  height: 0.625rem;
+  display: block;
+}
+
+.apna-select-trigger-actions {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.125rem;
+  margin-left: 0.25rem;
+}
+
+.apna-select-clear {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--apna-select-muted);
+  cursor: pointer;
+  -webkit-transition: color 0.15s, background-color 0.15s;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.apna-select-clear:hover {
+  color: var(--apna-select-trigger-text);
+  background: var(--apna-select-option-hover);
+}
+
+.apna-select-clear svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  display: block;
+}
+
+.apna-select-chevron {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.5;
+}
+
+.apna-select-chevron svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Popover content */
+.apna-select-popover {
+  z-index: var(--apna-overlay-nested-z-popover, var(--apna-select-z-index));
+  pointer-events: auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  width: var(--radix-popover-trigger-width);
+  min-width: var(--radix-popover-trigger-width);
+  max-width: var(--radix-popover-trigger-width);
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.apna-select-content {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  border-radius: var(--apna-select-radius);
+  border: 1px solid var(--apna-select-content-border);
+  background: var(--apna-select-content-bg);
+  color: var(--apna-select-content-text);
+  box-shadow: var(--apna-select-shadow);
+  overflow: hidden;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+/* Search */
+.apna-select-search {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--apna-select-content-border);
+}
+
+.apna-select-search-icon {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--apna-select-muted);
+}
+
+.apna-select-search-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.apna-select-search-input {
+  height: 2.25rem;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--apna-select-font-size);
+  color: inherit;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.apna-select-search-input::-webkit-input-placeholder {
+  color: var(--apna-select-muted);
+}
+
+.apna-select-search-input::-moz-placeholder {
+  color: var(--apna-select-muted);
+  opacity: 1;
+}
+
+.apna-select-search-input::placeholder {
+  color: var(--apna-select-muted);
+}
+
+/* List */
+.apna-select-list {
+  max-height: 13rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.apna-select-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+
+.apna-select-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.apna-select-group-label {
+  padding: 0.625rem 0.75rem 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1rem;
+  color: var(--apna-select-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.apna-select-list > li:not(:first-child) .apna-select-group-label {
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--apna-select-content-border);
+}
+
+/* Options */
+.apna-select-option {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  width: 100%;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--apna-select-font-size);
+  text-align: left;
+  cursor: pointer;
+  -webkit-transition: background-color 0.15s;
+  transition: background-color 0.15s;
+}
+
+.apna-select-option.apna-select-option--grouped {
+  padding-left: 1.75rem;
+}
+
+.apna-select-option:hover:not(:disabled) {
+  background: var(--apna-select-option-hover);
+}
+
+.apna-select-option:focus-visible {
+  outline: 2px solid var(--apna-select-ring);
+  outline-offset: -2px;
+}
+
+.apna-select-option:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.apna-select-option--selected {
+  background: var(--apna-select-option-selected);
+}
+
+.apna-select-option--highlighted {
+  background: var(--apna-select-option-highlighted);
+}
+
+.apna-select-option--selected.apna-select-option--highlighted {
+  background: var(--apna-select-option-selected);
+}
+
+.apna-select-option-label {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.apna-select-option-check {
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.apna-select-option-check svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Checkbox */
+.apna-select-checkbox {
+  position: relative;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--apna-select-trigger-border);
+  background: var(--apna-select-content-bg);
+  color: var(--apna-select-primary-fg);
+  pointer-events: none;
+  -webkit-transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
+  -webkit-box-shadow: 0 0 0 1px var(--apna-select-content-bg);
+  box-shadow: 0 0 0 1px var(--apna-select-content-bg);
+}
+
+.apna-select-option--highlighted .apna-select-checkbox,
+.apna-select-option--selected .apna-select-checkbox {
+  border-color: var(--apna-select-trigger-border);
+  background: var(--apna-select-content-bg);
+}
+
+.apna-select-checkbox[data-state="checked"] {
+  border-color: var(--apna-select-primary);
+  background: var(--apna-select-primary);
+  color: var(--apna-select-primary-fg);
+}
+
+.apna-select-checkbox-indicator {
+  display: -ms-grid;
+  display: grid;
+  place-content: center;
+  color: currentColor;
+}
+
+.apna-select-checkbox-indicator svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  display: block;
+}
+
+/* Empty / Loading / Error */
+.apna-select-empty,
+.apna-select-loading,
+.apna-select-error {
+  padding: 1rem 0.75rem;
+  font-size: var(--apna-select-font-size);
+  text-align: center;
+}
+
+.apna-select-empty,
+.apna-select-loading {
+  color: var(--apna-select-muted);
+}
+
+.apna-select-loading {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.apna-select-error {
+  color: var(--apna-select-destructive);
+}
+
+.apna-select-error p {
+  margin: 0;
+}
+
+.apna-select-retry {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--apna-select-content-border);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  -webkit-transition: background-color 0.15s;
+  transition: background-color 0.15s;
+}
+
+.apna-select-retry:hover {
+  background: var(--apna-select-option-hover);
+}
+
+.apna-select-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  -webkit-animation: apna-select-spin 0.6s linear infinite;
+  animation: apna-select-spin 0.6s linear infinite;
+}
+
+@-webkit-keyframes apna-select-spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes apna-select-spin {
+  to {
+    -webkit-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+/* Scrollbar */
+.apna-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(115, 115, 115, 0.35) transparent;
+  scrollbar-color: color-mix(in srgb, var(--apna-select-muted) 35%, transparent)
+    transparent;
+}
+
+.apna-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.apna-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.apna-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(115, 115, 115, 0.35);
+  background: color-mix(in srgb, var(--apna-select-muted) 35%, transparent);
+  border-radius: 9999px;
+}
+
+.apna-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(115, 115, 115, 0.5);
+  background: color-mix(in srgb, var(--apna-select-muted) 50%, transparent);
+}
+
+/* Popover animations — opacity only; never animate transform (Radix uses it for positioning) */
+.apna-select-popover[data-state="open"] {
+  -webkit-animation: apna-select-fade-in 0.12s ease-out;
+  animation: apna-select-fade-in 0.12s ease-out;
+}
+
+.apna-select-popover[data-state="closed"] {
+  -webkit-animation: apna-select-fade-out 0.1s ease-in;
+  animation: apna-select-fade-out 0.1s ease-in;
+}
+
+@-webkit-keyframes apna-select-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apna-select-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes apna-select-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes apna-select-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apna-select-popover[data-state="open"],
+  .apna-select-popover[data-state="closed"] {
+    -webkit-animation: none;
+    animation: none;
+  }
+
+  .apna-select-spinner {
+    -webkit-animation: none;
+    animation: none;
+    opacity: 0.6;
+  }
+}
