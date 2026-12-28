@@ -17,17 +17,24 @@ import { Checkbox } from "./ui/checkbox"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover"
 import { cn } from "./utils/cn"
 
+const EMPTY_OPTIONS: ApnaSelectOption[] = []
+
+function buildOptionsKey(options: ApnaSelectOption[]) {
+  return options.map((option) => `${option.value}\u0001${option.label}`).join("\u0002")
+}
+
 function resolveSelectedLabel(
   options: ApnaSelectOption[],
   value: string,
   labelCache: Record<string, string>,
   resolveLabel?: (value: string) => string | undefined
 ) {
+  const strVal = String(value)
   return (
-    options.find((option) => option.value === value)?.label ??
-    labelCache[value] ??
-    resolveLabel?.(value) ??
-    value
+    options.find((option) => String(option.value) === strVal)?.label ??
+    labelCache[strVal] ??
+    resolveLabel?.(strVal) ??
+    strVal
   )
 }
 
@@ -38,11 +45,12 @@ function rememberSelectedLabels(
   let next = current
 
   for (const { value, label } of entries) {
-    if (current[value] !== label) {
+    const strVal = String(value)
+    if (current[strVal] !== label) {
       if (next === current) {
         next = { ...current }
       }
-      next[value] = label
+      next[strVal] = label
     }
   }
 
@@ -110,7 +118,8 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
       className,
       contentClassName,
       classNames,
-      searchThreshold = 8,
+      searchThreshold = 0,
+      align = "start",
       name,
       id,
       label,
@@ -143,9 +152,7 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
 
     const [open, setOpen] = React.useState(false)
     const [search, setSearch] = React.useState("")
-    const [selectedLabels, setSelectedLabels] = React.useState<
-      Record<string, string>
-    >({})
+    const [labelCache, setLabelCache] = React.useState<Record<string, string>>({})
     const listId = React.useId()
     const listRef = React.useRef<HTMLDivElement>(null)
     const isListScrollingRef = React.useRef(false)
@@ -183,7 +190,8 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
       search: searchMode === "server" ? search : "",
     })
 
-    const options = isAsync ? asyncState.options : (staticOptions ?? [])
+    const options = isAsync ? asyncState.options : (staticOptions ?? EMPTY_OPTIONS)
+    const optionsKey = React.useMemo(() => buildOptionsKey(options), [options])
     const loading = isAsync
       ? asyncState.loading || asyncState.pendingSearch
       : Boolean(loadingProp)
@@ -209,11 +217,42 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
         : undefined
     )
 
-    const selectedValues = multiple
-      ? multipleValue
-      : singleValue
-        ? [singleValue]
-        : []
+    const selectedValues = React.useMemo(() => {
+      if (multiple) {
+        return (multipleValue || []).map((v) => String(v))
+      }
+      if (singleValue !== undefined && singleValue !== null && singleValue !== "") {
+        return [String(singleValue)]
+      }
+      return []
+    }, [multiple, multipleValue, singleValue])
+
+    const selectedValueKey = React.useMemo(
+      () => selectedValues.join("\u0000"),
+      [selectedValues]
+    )
+
+    const optionsByValue = React.useMemo(() => {
+      const map = new Map<string, string>()
+      for (const option of options) {
+        map.set(String(option.value), option.label)
+      }
+      return map
+    }, [optionsKey])
+
+    const selectedLabels = React.useMemo(() => {
+      const merged = { ...labelCache }
+      const values = selectedValueKey ? selectedValueKey.split("\u0000") : []
+
+      for (const value of values) {
+        const label = optionsByValue.get(value)
+        if (label) {
+          merged[value] = label
+        }
+      }
+
+      return merged
+    }, [labelCache, optionsByValue, selectedValueKey])
 
     const showSearch =
       searchMode === "server" ||
@@ -246,21 +285,9 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
 
     React.useEffect(() => {
       if (!open) {
-        setSearch("")
+        setSearch((current) => (current === "" ? current : ""))
       }
     }, [open])
-
-    React.useEffect(() => {
-      const matchedOptions = selectedValues
-        .map((value) => options.find((option) => option.value === value))
-        .filter((option): option is ApnaSelectOption => Boolean(option))
-
-      if (!matchedOptions.length) {
-        return
-      }
-
-      setSelectedLabels((current) => rememberSelectedLabels(current, matchedOptions))
-    }, [options, selectedValues])
 
     const displayLabel = React.useMemo(() => {
       if (!selectedValues.length) {
@@ -272,13 +299,12 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
         return labels.join(", ")
       }
 
-      return getLabelForValue(singleValue)
+      return getLabelForValue(selectedValues[0])
     }, [
       getLabelForValue,
       multiple,
       placeholder,
       selectedValues,
-      singleValue,
     ])
 
     const mergedClassNames = React.useMemo(
@@ -330,7 +356,7 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
       const option = filteredOptions.find((item) => item.value === value)
 
       if (option) {
-        setSelectedLabels((current) => rememberSelectedLabels(current, [option]))
+        setLabelCache((current) => rememberSelectedLabels(current, [option]))
       }
 
       if (multiple) {
@@ -452,7 +478,7 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
         </div>
 
         <PopoverContent
-          align="start"
+          align={align}
           sideOffset={4}
           collisionPadding={12}
           onOpenAutoFocus={(event) => {
@@ -530,23 +556,24 @@ export const ApnaSelect = React.forwardRef<HTMLDivElement, ApnaSelectProps>(
                   }
 
                   const option = item.option
-                  const isSelected = selectedValues.includes(option.value)
-                  const isHighlighted = highlightedValue === option.value
+                  const strOptionVal = String(option.value)
+                  const isSelected = selectedValues.includes(strOptionVal)
+                  const isHighlighted = highlightedValue === strOptionVal
 
                   return (
-                    <li key={option.value} role="presentation">
+                    <li key={strOptionVal} role="presentation">
                       <button
-                        id={getOptionId(option.value)}
+                        id={getOptionId(strOptionVal)}
                         type="button"
                         role="option"
                         tabIndex={-1}
                         aria-selected={isSelected}
                         disabled={option.disabled}
                         onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => handleSelect(option.value)}
+                        onClick={() => handleSelect(strOptionVal)}
                         onMouseEnter={() => {
                           if (!option.disabled && !isListScrollingRef.current) {
-                            setHighlightedValue(option.value)
+                            setHighlightedValue(strOptionVal)
                           }
                         }}
                         className={cn(

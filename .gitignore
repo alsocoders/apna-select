@@ -6,3 +6,10 @@ dist/
 .env.*
 playground/node_modules/
 playground/dist/
+
+# Added by local GitHub backup
+*.zip
+gdrive_token.json
+unity/
+*.glb
+*.blend

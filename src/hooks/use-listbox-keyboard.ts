@@ -61,7 +61,7 @@ export function useListboxKeyboard({
     if (!open) {
       openInitializedRef.current = false
       prevSelectableCountRef.current = 0
-      setHighlightedValue(undefined)
+      setHighlightedValue((current) => (current === undefined ? current : undefined))
       shouldScrollToHighlightRef.current = false
       return
     }

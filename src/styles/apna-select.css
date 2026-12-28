@@ -97,6 +97,7 @@
   text-align: left;
   outline: none;
   cursor: pointer;
+  pointer-events: auto;
   -webkit-transition: border-color 0.15s, box-shadow 0.15s;
   transition: border-color 0.15s, box-shadow 0.15s;
   -webkit-box-sizing: border-box;
@@ -206,6 +207,7 @@
   color: inherit;
   opacity: 0.7;
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .apna-select-badge-remove:hover {
@@ -253,6 +255,7 @@
   background: transparent;
   color: var(--apna-select-muted);
   cursor: pointer;
+  pointer-events: auto;
   -webkit-transition: color 0.15s, background-color 0.15s;
   transition: color 0.15s, background-color 0.15s;
 }
@@ -293,9 +296,9 @@
   -webkit-box-direction: normal;
   -webkit-flex-direction: column;
   flex-direction: column;
-  width: var(--radix-popover-trigger-width);
+  width: max(var(--radix-popover-trigger-width), 280px);
   min-width: var(--radix-popover-trigger-width);
-  max-width: var(--radix-popover-trigger-width);
+  max-width: min(92vw, 420px);
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   outline: none;
@@ -432,6 +435,7 @@
   font-size: var(--apna-select-font-size);
   text-align: left;
   cursor: pointer;
+  pointer-events: auto;
   -webkit-transition: background-color 0.15s;
   transition: background-color 0.15s;
 }
@@ -471,10 +475,10 @@
   -webkit-box-flex: 1;
   -webkit-flex: 1;
   flex: 1;
-  overflow: hidden;
-  -o-text-overflow: ellipsis;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.35;
 }
 
 .apna-select-option-check {
@@ -588,6 +592,7 @@
   font-family: inherit;
   font-size: 0.75rem;
   cursor: pointer;
+  pointer-events: auto;
   -webkit-transition: background-color 0.15s;
   transition: background-color 0.15s;
 }
@@ -648,7 +653,7 @@
   background: color-mix(in srgb, var(--apna-select-muted) 50%, transparent);
 }
 
-/* Popover animations — opacity only; never animate transform (Radix uses it for positioning) */
+/* Popover animations â€” opacity only; never animate transform (Radix uses it for positioning) */
 .apna-select-popover[data-state="open"] {
   -webkit-animation: apna-select-fade-in 0.12s ease-out;
   animation: apna-select-fade-in 0.12s ease-out;

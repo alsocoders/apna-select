@@ -5,7 +5,7 @@ import { dirname } from "node:path"
 export default defineConfig({
   entry: ["src/index.ts"],
   format: ["esm", "cjs"],
-  dts: true,
+  dts: { resolve: true },
   sourcemap: true,
   clean: true,
   external: ["react", "react-dom"],
@@ -14,7 +14,7 @@ export default defineConfig({
       js: '"use client";',
     }
   },
-  onSuccess() {
+  async onSuccess() {
     mkdirSync("dist", { recursive: true })
     copyFileSync("src/styles/apna-select.css", "dist/styles.css")
   },

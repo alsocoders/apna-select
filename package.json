@@ -1,6 +1,6 @@
 {
   "name": "@alsocoder/apna-select",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "A flexible React select component with single/multi select, search, async API loading, and CSS customization.",
   "license": "MIT",
   "author": "Also Coder (https://alsocoder.com)",

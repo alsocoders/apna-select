@@ -2,7 +2,7 @@ import type { ApnaSelectClassNames } from "./styles/default-class-names"
 import type { ApnaSelectIcons } from "./icons/default-icons"
 
 export type ApnaSelectOption = {
-  value: string
+  value: string | number | boolean
   label: string
   disabled?: boolean
   group?: string
@@ -54,6 +54,7 @@ export type ApnaSelectBaseProps = ApnaSelectAsyncBaseProps & {
   contentClassName?: string
   classNames?: ApnaSelectClassNames
   searchThreshold?: number
+  align?: "start" | "center" | "end"
   name?: string
   id?: string
   label?: string
@@ -67,15 +68,15 @@ export type ApnaSelectBaseProps = ApnaSelectAsyncBaseProps & {
 
 export type ApnaSelectSingleProps = ApnaSelectBaseProps & {
   multiple?: false
-  value?: string
-  defaultValue?: string
+  value?: string | number | boolean
+  defaultValue?: string | number | boolean
   onValueChange?: (value: string) => void
 }
 
 export type ApnaSelectMultipleProps = ApnaSelectBaseProps & {
   multiple: true
-  value?: string[]
-  defaultValue?: string[]
+  value?: (string | number | boolean)[]
+  defaultValue?: (string | number | boolean)[]
   onValueChange?: (value: string[]) => void
 }
 
