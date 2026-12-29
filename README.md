@@ -451,8 +451,3 @@ cd playground && npm install && npm run dev
 ## License
 
 MIT
-
-## Backup metadata
-
-- Local source path: `D:\Packages\ApnaSelect`
-- GitHub repository: `alsocoders/apna-select`
